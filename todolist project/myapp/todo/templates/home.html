@@ -1,0 +1,4 @@
+<h1>Welcome {{request.user.first_name}}</h1>
+<h2>Emailid {{request.user.username}}</h2>
+<a href="{% url 'add_todo' %}">Add todo</a>
+<a href="{% url 'view_todo' %}">View todo</a>

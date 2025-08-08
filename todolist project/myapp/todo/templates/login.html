@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <style>
+            body{
+                background: linear-gradient(to right,#856fdd,#433582);
+                height:100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .login-form{
+                background:#fff;
+                padding:2rem;
+                border-radius:1rem;
+                box-shadow:0 0 15px rgba(0,0,0,0.2);
+                width:100%;
+                max-width: 500px;
+            }
+            input[type="text"],input[type="email"],input[type="password"]
+            {
+                padding:20px;
+                width:100%;
+                border: 2px solid rgb(18, 16, 16);
+                border-radius: 5px;
+                margin-bottom: 10px;
+                font-size: 17px;
+            }
+            button{
+                padding:10px 20px;
+                background-color: rgb(164, 70, 152);
+                color:white;
+                border:none;
+                width: 100%;
+                max-width: 500px;
+                font-size: 16px;
+                cursor: pointer;
+                border-radius: 10px;
+
+            }
+            button:hover{
+                color:black;
+            background-color: rgb(101, 48, 165);   
+                 }
+        </style>
+
+    </head>
+    <body>
+         <div class="login-form">
+        <form id="loginForm" method="POST">
+            {% csrf_token %}
+            
+            <h1 style="text-align: center;">Login Form</h1>
+            <input type="email" name="emailid" placeholder="Enter emailid"><br/>
+            <input type="password" name="password" placeholder="Enter your password"><br/>
+            <button type="submit">Login</button>
+            {% if error %}
+            <div style="color: red;font-size: 16px;">{{error}}</div>
+            {% endif %}
+        </form>
+        <a href="{% url 'register' %}" style="text-decoration: none; color: #856fdd;font-size: 20px;">New User !Sign Up</a>
+        </div>
+    </body>
+</html>
